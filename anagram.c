@@ -12,59 +12,55 @@ Use loops + logic only
 Case-sensitive (for now)
 
 */
-int strsize(char str[]){
-    int size=0;
-    for(int i = 0; str[i]!='\0';i++){
-        if(str[i]!='\n'){
-            size++;
-        }
-    }
-    return(size);
-}
-
 #include <stdio.h>
 
-int main(){
-    char str1[100];
-    char str2[100];
+int main() {
+    char str1[100], str2[100];
+    int freq[256] = {0};   // ASCII frequency array
 
-    printf("Enter your 1st string:");
-    fgets(str1,100,stdin);
+    printf("Enter first string: ");
+    fgets(str1, 100, stdin);
 
-    printf("Enter your 2nd string:");
-    fgets(str2,100,stdin);
+    printf("Enter second string: ");
+    fgets(str2, 100, stdin);
 
-    int status=0;
+    int i;
 
-    if(strsize(str1)== strsize(str2)){
+    // Process first string
+    for (i = 0; str1[i] != '\0'; i++) {
+        if (str1[i] == '\n' || str1[i] == ' ')
+            continue;
 
-        for(int i=0; i<strsize(str1);i++){
+        char ch = str1[i];
 
-            if (str1[i]>= 'A' && str1[i] <= 'Z') { // for case sensitivity.
-                    str1[i] = str1[i] + 32;
-                }
+        if (ch >= 'A' && ch <= 'Z')
+            ch = ch + 32;
 
-            for(int j=0; j<strsize(str2); j++){
-                
-                if (str2[j] >= 'A' && str2[j]<= 'Z') { // for case sensitivity.
-                    str2[j] = str2[j] + 32;
-                }
+        freq[(int)ch]++;
+    }
 
+    // Process second string
+    for (i = 0; str2[i] != '\0'; i++) {
+        if (str2[i] == '\n' || str2[i] == ' ')
+            continue;
 
-                if(str1[i]==str2[j]){
-                    status++;
-                }
+        char ch = str2[i];
 
-            }
+        if (ch >= 'A' && ch <= 'Z')
+            ch = ch + 32;
+
+        freq[(int)ch]--;
+    }
+
+    // Check if all frequencies are zero
+    for (i = 0; i < 256; i++) {
+        if (freq[i] != 0) {
+            printf("Not Anagram\n");
+            return 0;
         }
-
     }
 
-    if(status==strsize(str1)){
-        printf("Anagram.");
-    }else{
-        printf("Not an Anagram.");
-    }
+    printf("Anagram\n");
+
     return 0;
-
 }
